@@ -1,0 +1,188 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>David AI Agent</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      background-color: white;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    
+    .chat-container {
+      display: flex;
+      gap: 20px;
+      height: 600px;
+    }
+    
+    #chatHistory {
+      flex: 1;
+      background-color: white;
+      border-radius: 5px;
+      padding: 15px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+    }
+    
+    .chat-message {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    
+    .user-message {
+      background-color: #e3f2fd;
+      margin-left: 20px;
+    }
+    
+    .assistant-message {
+      background-color: #f5f5f5;
+      margin-right: 20px;
+    }
+    
+    .message-label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 0.9em;
+      color: #666;
+    }
+    
+    .sidebar {
+      width: 250px;
+      background-color: white;
+      border-radius: 5px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      overflow-y: auto;
+    }
+    
+    .input-area {
+      background-color: white;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    
+    #question {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+      resize: vertical;
+    }
+    
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-right: 10px;
+    }
+    
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    
+    button:hover:not(:disabled) {
+      background-color: #0056b3;
+    }
+    
+    .knowledge-source {
+      margin: 15px 0;
+    }
+    
+    .knowledge-source label {
+      display: block;
+      margin: 8px 0;
+    }
+    
+    .status {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f0f0f0;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    
+    h3 {
+      margin-top: 0;
+      color: #666;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>AI Chat Assistant</h1>
+  <div>
+    <span id="userWelcome">Please sign in to chat.</span>
+    <button id="signInButton" onclick="signIn()">Sign In</button>
+    <button id="signOutButton" onclick="signOut()" style="display:none;">Sign Out</button>
+  </div>
+</div>
+
+<div style="margin-bottom: 15px;">
+  <label><input type="radio" name="knowledgeSource" value="general"> General Knowledge</label>
+  <label><input type="radio" name="knowledgeSource" value="cosmic_lang" checked> CW - LangChain</label>
+  <label><input type="radio" name="knowledgeSource" value="cosmic_rag"> CW - RAG</label>
+  <button id="newConversationButton" onclick="startNewConversation()" disabled>New Conversation</button>
+</div>
+
+<div class="chat-container">
+  <div id="chatHistory" style="flex: 1; border: 1px solid #ddd; border-radius: 5px; padding: 15px; overflow-y: auto; background-color: white;">
+    <p style="text-align: center; color: #999;">Conversation history will appear here...</p>
+  </div>
+  
+  <div class="sidebar">
+    <h3>Conversation</h3>
+    <div id="conversationStatus" class="status">No active conversation</div>
+  </div>
+</div>
+
+<div class="input-area">
+  <textarea id="question" rows="4" placeholder="Type your message here..."></textarea><br>
+  <button onclick="sendQuestion()" id="submitButton" disabled>Send Message</button>
+</div>
+
+<script src="https://alcdn.msauth.net/browser/2.34.0/js/msal-browser.min.js"></script>
+<script src="/static/app.js?v=1.09"></script>
+<script>
+  const questionBox = document.getElementById("question");
+  const submitButton = document.getElementById("submitButton");
+
+  questionBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      
+      const text = questionBox.value.trim();
+      if (text.length > 0 && !submitButton.disabled) {        
+        sendQuestion();
+      }
+    }
+  });
+</script>
+</body>
+</html>

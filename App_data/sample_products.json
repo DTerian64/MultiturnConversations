@@ -1,0 +1,80 @@
+[
+{
+    "id": "00000000-0000-0000-0000-000000005009",
+    "name": "Men's Bib-Shorts, L",
+    "description": "Designed for the AWC team with stay-put straps, moisture-control, chamois padding, and leg grippers.",
+    "category": {
+        "name": "Clothing",
+        "subCategory": {
+            "name": "Bib-Shorts"
+        }
+    },
+    "sku": "SB-M891-L",
+    "tags": [
+        "Clothing",
+        "Bib-Shorts",
+        "Multi",
+        "L"
+    ],
+    "cost": 37.1209,
+    "price": 89.99,
+    "type": "Product",
+    "_rid": "hBt3ALUSyi0BAAAAAAAAAA==",
+    "_self": "dbs/hBt3AA==/colls/hBt3ALUSyi0=/docs/hBt3ALUSyi0BAAAAAAAAAA==/",
+    "_etag": "\"66014165-0000-0800-0000-687041050000\"",
+    "_attachments": "attachments/",
+    "_ts": 1752187141
+},
+	{
+		"id": "00000000-0000-0000-0000-000000005005",
+		"name": "Road-550-W Yellow, 42",
+		"description": "Same technology as all of our Road series bikes, but the frame is sized for a woman.  Perfect all-around bike for road or racing.",
+		"category": {
+			"name": "Bikes",
+			"subCategory": {
+				"name": "Road Bikes"
+			}
+		},
+		"sku": "BK-R64Y-42",
+		"tags": [
+			"Bikes",
+			"Road Bikes",
+			"Yellow",
+			"42"
+		],
+		"cost": 713.0798,
+		"price": 1120.49,
+		"type": "Product",
+		"_rid": "hBt3ALUSyi0CAAAAAAAAAA==",
+		"_self": "dbs/hBt3AA==/colls/hBt3ALUSyi0=/docs/hBt3ALUSyi0CAAAAAAAAAA==/",
+		"_etag": "\"66014265-0000-0800-0000-687041050000\"",
+		"_attachments": "attachments/",
+		"_ts": 1752187141
+	},
+	{
+		"id": "00000000-0000-0000-0000-000000005008",
+		"name": "Touring-3000 Blue, 58",
+		"description": "All-occasion value bike with our basic comfort and safety features. Offers wider, more stable tires for a ride around town or weekend trip.",
+		"category": {
+			"name": "Bikes",
+			"subCategory": {
+				"name": "Touring Bikes"
+			}
+		},
+		"sku": "BK-T18U-58",
+		"tags": [
+			"Bikes",
+			"Touring Bikes",
+			"Blue",
+			"58"
+		],
+		"cost": 461.4448,
+		"price": 742.35,
+		"type": "Product",
+		"_rid": "hBt3ALUSyi0DAAAAAAAAAA==",
+		"_self": "dbs/hBt3AA==/colls/hBt3ALUSyi0=/docs/hBt3ALUSyi0DAAAAAAAAAA==/",
+		"_etag": "\"66014365-0000-0800-0000-687041050000\"",
+		"_attachments": "attachments/",
+		"_ts": 1752187141
+	}
+]
